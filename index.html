@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Основная палитра */
       --red: #CF0522;
       --gradient-start: #CF0522;
       --gradient-end: #FF6E51;
@@ -19,7 +18,6 @@
       --smoky: #F5F4F4;
       --white: #FFFFFF;
 
-      /* Вторичная палитра */
       --sec-light-pink: #FFA4A3;
       --sec-light-pink-tint: #FFF0F0;
       --sec-lingonberry: #F890B8;
@@ -27,7 +25,6 @@
       --sec-burgundy: #8F0D6B;
       --sec-burgundy-tint: #E9CFE2;
 
-      /* Третичная палитра */
       --ter-magenta: #C007A7;
       --ter-magenta-tint: #F3CCEE;
       --ter-blue-violet: #7228C3;
@@ -214,15 +211,6 @@
       z-index: 1;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-      margin-bottom: 22px;
-    }
-
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
@@ -251,24 +239,24 @@
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+      font-family: inherit;
     }
 
     .btn:hover { transform: translateY(-2px); }
 
-    .btn-primary {
-      background: var(--white);
-      color: var(--red);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border-color: rgba(255,255,255,0.65);
-    }
-
     .btn-tg {
       background: var(--red);
       color: var(--white);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .btn-outline-dark:hover {
+      background: #FFE6E9;
     }
 
     /* SECTIONS */
@@ -276,23 +264,39 @@
 
     .section-head {
       display: flex;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 20px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(207, 5, 34, 0.22), rgba(255, 110, 81, 0));
+      margin-left: 6px;
     }
 
     .sec-num {
-      font-size: 42px;
+      display: inline-grid;
+      place-items: center;
+      min-width: 46px;
+      height: 46px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), var(--gradient-end));
+      color: #fff;
+      font-size: 18px;
       font-weight: 800;
-      line-height: 0.9;
-      color: transparent;
-      -webkit-text-stroke: 1.2px rgba(207, 5, 34, 0.45);
       letter-spacing: -0.02em;
+      line-height: 1;
+      box-shadow: 0 8px 20px rgba(207, 5, 34, 0.25);
       flex: 0 0 auto;
     }
 
     .section-title {
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(22px, 2.8vw, 30px);
       margin: 0;
       letter-spacing: -0.03em;
       font-weight: 800;
@@ -356,8 +360,11 @@
       border: 1px solid var(--line);
       border-left: 5px solid var(--red);
       border-radius: 16px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -367,8 +374,24 @@
       border-color: #f0c9cf;
     }
 
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #FFE6E9;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      margin-top: 3px;
+    }
+
+    .stat-icon svg { width: 20px; height: 20px; }
+
+    .stat-body { flex: 1; min-width: 0; }
+
     .stat-value {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.03em;
@@ -379,10 +402,10 @@
     }
 
     .stat-label {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 6px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     /* TOOLS GRID */
@@ -509,17 +532,92 @@
 
     .achievement ul {
       margin: 0;
-      padding-left: 18px;
+      list-style: none;
+      padding-left: 0;
       font-size: 14.5px;
     }
 
-    .achievement li { margin-bottom: 6px; }
+    .achievement li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 6px;
+    }
 
-    .ach-red { border-top-color: var(--red); }
-    .ach-magenta { border-top-color: var(--ter-magenta); }
-    .ach-blueviolet { border-top-color: var(--ter-blue-violet); }
-    .ach-violet { border-top-color: var(--ter-violet); }
-    .ach-lingonberry { border-top-color: var(--sec-lingonberry); }
+    .achievement li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(207, 5, 34, 0.12);
+    }
+
+    .ach-red { border-top-color: var(--red); --case-color: var(--red); --case-tint: #FFE6E9; }
+    .ach-magenta { border-top-color: var(--ter-magenta); --case-color: var(--ter-magenta); --case-tint: var(--ter-magenta-tint); }
+    .ach-blueviolet { border-top-color: var(--ter-blue-violet); --case-color: var(--ter-blue-violet); --case-tint: var(--ter-blue-violet-tint); }
+    .ach-violet { border-top-color: var(--ter-violet); --case-color: var(--ter-violet); --case-tint: var(--ter-violet-tint); }
+    .ach-lingonberry { border-top-color: var(--sec-lingonberry); --case-color: var(--sec-lingonberry); --case-tint: var(--sec-lingonberry-tint); }
+
+    .ach-magenta li::before { background: var(--ter-magenta); box-shadow: 0 0 0 3px rgba(192, 7, 167, 0.12); }
+    .ach-blueviolet li::before { background: var(--ter-blue-violet); box-shadow: 0 0 0 3px rgba(114, 40, 195, 0.12); }
+    .ach-violet li::before { background: var(--ter-violet); box-shadow: 0 0 0 3px rgba(125, 112, 239, 0.14); }
+    .ach-lingonberry li::before { background: var(--sec-lingonberry); box-shadow: 0 0 0 3px rgba(248, 144, 184, 0.18); }
+
+    /* CASE-ФОРМАТ */
+    .case-block {
+      margin-top: 14px;
+      padding-left: 14px;
+      border-left: 3px solid var(--case-color);
+    }
+
+    .case-label {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--case-tint);
+      color: var(--case-color);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .case-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .case-block ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+      font-size: 14px;
+    }
+
+    .case-block li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .case-block li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--case-color);
+      box-shadow: 0 0 0 2px var(--case-tint);
+    }
 
     .metric {
       display: inline-block;
@@ -536,6 +634,420 @@
     .metric-blueviolet { background: var(--ter-blue-violet-tint); color: var(--ter-blue-violet); }
     .metric-violet { background: var(--ter-violet-tint); color: var(--ter-violet); }
     .metric-lingonberry { background: var(--sec-lingonberry-tint); color: #B02A68; }
+
+    /* ===== ПОРТФОЛИО: BI-ДАШБОРДЫ ===== */
+    .portfolio-note {
+      max-width: 780px;
+      margin: 0 0 20px 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .bi-dash {
+      background: #FAFAFB;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .bi-dash + .bi-dash { margin-top: 18px; }
+
+    .bi-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .bi-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .bi-title svg {
+      width: 16px;
+      height: 16px;
+      color: var(--red);
+      flex: 0 0 auto;
+    }
+
+    .bi-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFE6E9;
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .bi-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bi-filter {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F5F4F4;
+      color: var(--muted);
+      font-weight: 700;
+      border: 1px solid var(--line);
+    }
+
+    .bi-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .bi-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .bi-kpi {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .bi-kpi-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bi-kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--red), var(--gradient-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .bi-kpi-delta {
+      font-size: 10.5px;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bi-kpi-delta.down { color: #059669; }
+
+    .bi-chart-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px 16px;
+    }
+
+    .bi-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bi-chart-head .bi-chart-title { margin-bottom: 0; }
+
+    .bi-chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .bi-legend-target {
+      display: inline-block;
+      width: 16px;
+      border-top: 2px dashed rgba(17, 17, 17, 0.55);
+    }
+
+    .bi-chart-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .bi-bars {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      height: 200px;
+      padding: 0 4px;
+    }
+
+    .bi-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .bi-bar-value {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .bi-bar {
+      width: 70%;
+      max-width: 60px;
+      height: 0;
+      background: linear-gradient(180deg, var(--red), var(--gradient-end));
+      border-radius: 6px 6px 0 0;
+      min-height: 4px;
+      transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bi-dash.visible .bi-bar { height: var(--h); }
+
+    .bi-bar-col:nth-child(1) .bi-bar { transition-delay: 0.05s; }
+    .bi-bar-col:nth-child(2) .bi-bar { transition-delay: 0.22s; }
+    .bi-bar-col:nth-child(3) .bi-bar { transition-delay: 0.39s; }
+    .bi-bar-col:nth-child(4) .bi-bar { transition-delay: 0.56s; }
+
+    .bi-bar-year {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .bi-target-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 38px;
+      border-top: 2px dashed rgba(17, 17, 17, 0.55);
+      pointer-events: none;
+      z-index: 2;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.8s ease-out 1s;
+    }
+
+    .bi-dash.visible .bi-target-line { transform: scaleX(1); }
+
+    .bi-bar-step {
+      position: absolute;
+      left: 33%;
+      bottom: 115px;
+      transform: translateX(-50%);
+      background: #FFE6E9;
+      color: var(--red);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid rgba(207, 5, 34, 0.3);
+      z-index: 3;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transition: opacity 0.5s ease 1.6s;
+    }
+
+    .bi-dash.visible .bi-bar-step { opacity: 1; }
+
+    .bi-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .bi-mini {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .bi-mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .bi-mini-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .bi-mini-list li span:first-child { color: var(--text); }
+    .bi-mini-list li span:last-child {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .bi-donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bi-donut {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: conic-gradient(var(--red) 0deg 306deg, var(--ter-magenta) 306deg 360deg);
+      position: relative;
+      flex: 0 0 auto;
+      transform: scale(0.5);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.5s ease 0.3s;
+    }
+
+    .bi-dash.visible .bi-donut {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .bi-donut::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .bi-donut-legend {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .bi-donut-legend div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bi-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    .bi-dot-money { background: var(--red); }
+    .bi-dot-time { background: var(--ter-magenta); }
+
+    .bi-donut-legend b {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .bi-donut-legend small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bi-hbars {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bi-hbar {
+      display: grid;
+      grid-template-columns: 80px 1fr 36px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .bi-hbar-label {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bi-hbar-track {
+      background: #F5F4F4;
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .bi-hbar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--red), var(--gradient-end));
+      border-radius: 4px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bi-dash.visible .bi-hbar-fill { width: var(--w); }
+
+    .bi-hbar:nth-child(1) .bi-hbar-fill { transition-delay: 0.1s; }
+    .bi-hbar:nth-child(2) .bi-hbar-fill { transition-delay: 0.25s; }
+    .bi-hbar:nth-child(3) .bi-hbar-fill { transition-delay: 0.4s; }
+
+    .bi-hbar-val {
+      color: var(--red);
+      font-weight: 800;
+      text-align: right;
+      font-size: 11.5px;
+    }
+
+    .bi-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
 
     /* EDUCATION */
     .edu-grid {
@@ -581,14 +1093,15 @@
       letter-spacing: -0.01em;
     }
 
-    .muted { color: var(--muted); }
-
-    .note {
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
       margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--grey-45);
-      text-align: center;
     }
+
+    .muted { color: var(--muted); }
 
     /* REVEAL ANIMATION */
     .reveal {
@@ -611,7 +1124,10 @@
       .hero { padding: 38px 26px; }
       .grid-2, .grid-2.even, .edu-grid { grid-template-columns: 1fr; }
       .exp-item { grid-template-columns: 1fr; gap: 6px; }
-      .sec-num { font-size: 34px; }
+      .sec-num { min-width: 38px; height: 38px; font-size: 15px; border-radius: 12px; }
+      .section-head::after { display: none; }
+      .bi-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .bi-bottom { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 760px) {
@@ -624,6 +1140,10 @@
       .page { padding: 24px 16px 60px; }
       .hero { padding: 30px 20px; }
       .card { padding: 20px; }
+      .bi-kpi-row { grid-template-columns: 1fr; }
+      .bi-bars { height: 160px; gap: 10px; }
+      .bi-topbar { padding: 12px 14px; }
+      .bi-body { padding: 14px; }
     }
 
     @media (max-width: 420px) {
@@ -634,11 +1154,14 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .topnav { transition: none; }
+      .bi-bar { height: var(--h); transition: none; }
+      .bi-target-line { transform: scaleX(1); transition: none; }
+      .bi-bar-step { opacity: 1; transition: none; }
+      .bi-hbar-fill { width: var(--w); transition: none; }
+      .bi-donut { transform: scale(1); opacity: 1; transition: none; }
     }
 
-    /* ============================= */
-    /* PRINT / PDF — УЛУЧШЕННЫЕ СТИЛИ */
-    /* ============================= */
+    /* PRINT / PDF */
     @media print {
       @page {
         size: A4;
@@ -657,14 +1180,8 @@
         margin: 0;
       }
 
-      /* Скрываем навигацию, кнопки шапки и служебную заметку */
-      .topnav,
-      .hero-actions,
-      .note {
-        display: none !important;
-      }
+      .topnav, .btn-pdf { display: none !important; }
 
-      /* HERO — компактнее, градиент печатается */
       .hero {
         box-shadow: none;
         border-radius: 14px;
@@ -672,58 +1189,42 @@
         break-inside: avoid;
       }
 
-      .hero::before,
-      .hero::after { display: none; }
+      .hero::before, .hero::after { display: none; }
 
       .hero h1 { font-size: 38px; margin-bottom: 8px; }
       .hero .role { font-size: 12px; padding: 4px 12px; margin-bottom: 12px; }
-      .hero p { font-size: 13px; margin-bottom: 0; }
+      .hero p { font-size: 13px; margin-bottom: 14px; }
+      .hero-pills span { font-size: 10px; padding: 3px 10px; }
 
       section { margin-top: 18px; }
 
-      .section-head {
-        margin-bottom: 10px;
-        break-after: avoid;
-      }
+      .section-head { margin-bottom: 10px; gap: 10px; break-after: avoid; }
+      .section-head::after { display: none; }
+      .section-title { font-size: 17px; }
 
-      .section-title { font-size: 18px; }
       .sec-num {
-        font-size: 28px;
-        -webkit-text-stroke: 1px rgba(207, 5, 34, 0.5);
+        min-width: 30px; height: 30px; padding: 0 8px;
+        font-size: 12px; border-radius: 9px; box-shadow: none;
       }
 
       .card {
         box-shadow: none;
         padding: 16px;
         border-radius: 12px;
-      }
-
-      .card, .stat, .edu-card {
         break-inside: avoid;
       }
 
-      .card.timeline {
-        break-inside: auto;
-        padding: 12px 16px;
-      }
-
-      .exp-item {
-        padding: 12px 0;
-        break-inside: avoid;
-      }
-
-      .exp-date { font-size: 11px; }
-      .exp-title { font-size: 15px; margin-bottom: 2px; }
-      .exp-company { font-size: 11.5px; margin-bottom: 6px; }
-      .exp-text { font-size: 12px; max-width: none; }
+      .card.timeline { break-inside: auto; padding: 12px 16px; }
 
       .grid-2, .grid-2.even, .edu-grid { gap: 10px; }
       .grid-2, .grid-2.even { margin-top: 10px !important; }
 
       .stats-grid { gap: 8px; }
-      .stat { padding: 12px 14px; border-left-width: 4px; }
-      .stat-value { font-size: 22px; }
-      .stat-label { font-size: 11px; margin-top: 3px; }
+      .stat { padding: 12px 12px; border-left-width: 4px; }
+      .stat-icon { width: 30px; height: 30px; }
+      .stat-icon svg { width: 15px; height: 15px; }
+      .stat-value { font-size: 20px; }
+      .stat-label { font-size: 10.5px; }
 
       .tools-grid { gap: 8px; margin-top: 12px; }
       .tool { padding: 10px; gap: 10px; }
@@ -732,25 +1233,83 @@
       .tool-name { font-size: 12px; }
       .tool-desc { font-size: 10.5px; }
 
+      .exp-item { padding: 12px 0; break-inside: avoid; }
+      .exp-date { font-size: 11px; }
+      .exp-title { font-size: 15px; margin-bottom: 2px; }
+      .exp-company { font-size: 11.5px; margin-bottom: 6px; }
+      .exp-text { font-size: 12px; max-width: none; }
+
       .achievement { padding: 14px; }
       .achievement h3 { font-size: 15px; margin-bottom: 6px; }
       .achievement p { font-size: 12px; margin-bottom: 8px; }
       .achievement ul { font-size: 12px; }
-      .achievement li { margin-bottom: 3px; }
+      .achievement li { margin-bottom: 3px; padding-left: 16px; }
+      .achievement li::before { width: 5px; height: 5px; top: 0.7em; }
       .metric { font-size: 10.5px; padding: 4px 10px; margin-bottom: 8px; }
+
+      .case-block { margin-top: 10px; padding-left: 10px; border-left-width: 2px; }
+      .case-label { font-size: 9px; padding: 2px 8px; margin-bottom: 4px; }
+      .case-text { font-size: 11.5px; }
+      .case-block ul { font-size: 11.5px; margin-top: 2px; }
+      .case-block li { padding-left: 14px; margin-bottom: 2px; }
+      .case-block li::before { width: 4px; height: 4px; top: 0.65em; }
+
+      /* PORTFOLIO PRINT */
+      .portfolio-note { font-size: 12px; margin-bottom: 12px; }
+
+      .bi-dash { break-inside: avoid; box-shadow: none; margin-top: 10px; }
+      .bi-topbar { padding: 10px 14px; }
+      .bi-title { font-size: 13px; }
+      .bi-badge { font-size: 8.5px; padding: 2px 7px; }
+      .bi-filter { font-size: 9.5px; padding: 3px 8px; }
+      .bi-body { padding: 12px; gap: 10px; }
+      .bi-kpi-row { gap: 6px; }
+      .bi-kpi { padding: 8px 10px; }
+      .bi-kpi-label { font-size: 8.5px; }
+      .bi-kpi-value { font-size: 18px; }
+      .bi-kpi-delta { font-size: 9px; }
+      .bi-chart-wrap { padding: 10px 12px; }
+      .bi-chart-head { margin-bottom: 6px; }
+      .bi-chart-title { font-size: 9.5px; margin-bottom: 6px; }
+      .bi-chart-legend { font-size: 8.5px; }
+      .bi-legend-target { width: 12px; }
+      .bi-bars { height: 110px; gap: 10px; }
+      .bi-bar-value { font-size: 9.5px; }
+      .bi-bar-year { font-size: 9px; }
+      .bi-bar { height: var(--h); transition: none; }
+      .bi-target-line {
+        bottom: 27px;
+        border-top-width: 1.5px;
+        transform: scaleX(1);
+        transition: none;
+      }
+      .bi-bar-step {
+        bottom: 63px;
+        font-size: 7.5px;
+        padding: 1.5px 5px;
+        opacity: 1;
+        transition: none;
+      }
+      .bi-mini { padding: 10px 12px; }
+      .bi-mini-list li { font-size: 10.5px; gap: 6px; }
+      .bi-mini-list li span:last-child { font-size: 10px; }
+      .bi-donut { width: 60px; height: 60px; transform: scale(1); opacity: 1; transition: none; }
+      .bi-donut::after { inset: 10px; }
+      .bi-donut-legend { font-size: 10px; }
+      .bi-hbar { grid-template-columns: 60px 1fr 28px; font-size: 10.5px; }
+      .bi-hbar-fill { width: var(--w); transition: none; }
+      .bi-hbar-val { font-size: 10px; }
+      .bi-footer { font-size: 9.5px; }
 
       .edu-item { padding: 10px 0; }
       .edu-title { font-size: 13px; }
       .edu-meta { font-size: 11.5px; }
 
       .footer-cta { margin-top: 18px; }
-      .footer-cta .card {
-        padding: 22px 26px;
-        border-radius: 12px;
-        break-inside: avoid;
-      }
+      .footer-cta .card { padding: 22px 26px; border-radius: 12px; break-inside: avoid; }
       .footer-cta .title { font-size: 16px; }
-      .footer-cta .btn { padding: 10px 18px; font-size: 12px; }
+      .footer-actions { margin-top: 8px; gap: 8px; }
+      .footer-actions .btn { padding: 10px 18px; font-size: 12px; }
 
       .reveal { opacity: 1 !important; transform: none !important; }
 
@@ -771,6 +1330,7 @@
         <a href="#about">Обо мне</a>
         <a href="#analytics">Аналитика</a>
         <a href="#projects">Проекты</a>
+        <a href="#portfolio">Портфолио</a>
         <a href="#experience">Опыт</a>
         <a href="#education">Образование</a>
       </div>
@@ -788,10 +1348,6 @@
         Превращаю ручные процессы в цифровые сервисы
         и понятную аналитику, которая помогает бизнесу в принятии решений
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://t.me/recrsn" target="_blank" rel="noopener">Написать</a>
-        <button class="btn btn-outline" onclick="window.print()">Скачать PDF</button>
-      </div>
       <div class="hero-pills">
         <span>Power BI</span>
         <span>Excel</span>
@@ -810,20 +1366,58 @@
 
       <div class="stats-grid">
         <div class="stat reveal">
-          <div class="stat-value">11+</div>
-          <div class="stat-label">лет в аналитике данных</div>
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" data-count="8" data-suffix="+">0</div>
+            <div class="stat-label">лет в аналитике данных</div>
+          </div>
         </div>
+
         <div class="stat reveal">
-          <div class="stat-value">4000+</div>
-          <div class="stat-label">сотрудников прошли через мои данные (от найма до зарплаты)</div>
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" data-count="4000" data-suffix="+">0</div>
+            <div class="stat-label">сотрудников прошли через мои данные (от найма до зарплаты)</div>
+          </div>
         </div>
+
         <div class="stat reveal">
-          <div class="stat-value">100+</div>
-          <div class="stat-label">запросов от бизнеса ежемесячно</div>
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-6l-2 3h-4l-2-3H2"/>
+              <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" data-count="100" data-suffix="+">0</div>
+            <div class="stat-label">запросов от бизнеса ежемесячно</div>
+          </div>
         </div>
+
         <div class="stat reveal">
-          <div class="stat-value">10+</div>
-          <div class="stat-label">регулярных отчётов и презентаций в месяц</div>
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" data-count="10" data-suffix="+">0</div>
+            <div class="stat-label">регулярных отчётов и презентаций в месяц</div>
+          </div>
         </div>
       </div>
 
@@ -930,21 +1524,20 @@
           <p>Работа с Power BI app: построение репортов и дашбордов для HR и бизнеса</p>
           <ul>
             <li>Подготовка HR-аналитики: метрики и отчёты по запросу бизнеса</li>
-            <li>Поддержка, доработка и улучшение отчетов</li>
-            <li>Подготовка технической документации и визуализаций с инфографикой</li>
+            <li>Поддержка, доработка и улучшение отчётов</li>
+            <li>Подготовка технической документации и инфографики</li>
           </ul>
         </article>
 
         <article class="card achievement ach-blueviolet reveal">
           <span class="metric metric-blueviolet">Удобство &amp; Прозрачность</span>
           <h3>HR-метрики и отчётность</h3>
-          <p>Повышение прозрачности понимания отчетов для менеджеров</p>
+          <p>Повышение прозрачности понимания отчётов для менеджеров</p>
           <ul>
             <li>Survey для сбора pains и gaps от пользователей</li>
             <li>Show-cases отчётов для HR — локальные эксперты по популярным отчётам</li>
-            <li>Отдельный модуль по отчётам в рамках RM-basics</li>
+            <li>Отдельный модуль по отчётам в рамках курсов для менеджеров</li>
             <li>HR-отчётность по численности, ФОТ и средней заработной плате</li>
-            <li>Работа с большим объёмом данных: 1000+ сотрудников в базе</li>
           </ul>
         </article>
       </div>
@@ -953,7 +1546,7 @@
         <article class="card achievement ach-lingonberry reveal">
           <span class="metric metric-lingonberry">Healthchecks &amp; surveys</span>
           <h3>Опросы и инсайты</h3>
-          <p>Проведение опросов, анализ данных с целью выявления инсайтов</p>
+          <p>Проведение опросов и анализ данных для выявления инсайтов</p>
           <ul>
             <li>Сбор и систематизация обратной связи от сотрудников</li>
             <li>Анализ данных и подготовка выводов для бизнеса</li>
@@ -964,12 +1557,12 @@
         <article class="card achievement ach-violet reveal">
           <span class="metric metric-violet">Service Desk &amp; business consulting</span>
           <h3>Поддержка бизнеса</h3>
-          <p>Сопровождение пользователей и заказчиков: от сбора требований до внедрения и поддержки</p>
+          <p>Сопровождение сотрудников: от сбора требований до внедрения и поддержки</p>
           <ul>
-            <li>Взаимодействие с заказчиками и руководителями департаментов</li>
+            <li>Взаимодействие с сотрудниками и руководителями департаментов</li>
             <li>Сбор и выявление требований, постановка и приоритезация задач</li>
             <li>Обучение и консультирование пользователей по работе с системой и построению отчётов</li>
-            <li>Поддержка сотрудников via Service Desk и удалённо по различным запросам</li>
+            <li>Поддержка сотрудников via Service Desk по различным запросам</li>
             <li>People programs, ДМС-программа, администрирование процессов</li>
           </ul>
         </article>
@@ -984,50 +1577,333 @@
       </div>
 
       <div class="grid-2 even">
+        <!-- Exit project -->
         <article class="card achievement ach-red reveal">
           <span class="metric metric-red">На 20% эффективнее процесс</span>
           <h3>Exit project: переход к полностью цифровому процессу</h3>
-          <p>Анализ и визуализация exit-процесса, работа со стейкхолдерами: personnel, finance, HR, IT, support teams.</p>
-          <ul>
-            <li>Снижение количества просроченных задач в 5 раз: 1535 в 2019 → 339 в 2020 → 302 в 2021</li>
-            <li>Анализ процесса на дублирующие кейсы</li>
-            <li>Создание и обновление Exit Guide</li>
-            <li>Переработка шаблонов Exit Request (RU и St-Pete)</li>
-            <li>Show-cases для сотрудников, вовлеченных в процесс</li>
-            <li>Поддержка новых городов и сервисов, непрерывные улучшения процесса</li>
-          </ul>
+          <p>Exit-процесс в EPAM: от ручных запросов к цифровому сервису.</p>
+
+          <div class="case-block">
+            <span class="case-label">Задача</span>
+            <p class="case-text">
+              Снизить количество просроченных задач и перевести процесс в цифровой формат
+            </p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Что сделала</span>
+            <ul>
+              <li>Проанализировала процесс, нашла узкие места и дублирующие кейсы</li>
+              <li>Переработала шаблоны Exit Request (RU и St-Pete)</li>
+              <li>Создала и обновила Exit Guide</li>
+              <li>Провела show-cases для сотрудников, вовлечённых в процесс</li>
+              <li>Поддерживала новые города и сервисы, вела непрерывные улучшения</li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Результат</span>
+            <ul>
+              <li>Просроченных задач в 5 раз меньше: 1535 → 339 → 302 за 2019–2021</li>
+              <li>Процесс стал эффективнее на 20%</li>
+            </ul>
+          </div>
         </article>
 
+        <!-- Overtime Compensation -->
         <article class="card achievement ach-magenta reveal">
           <span class="metric metric-magenta">~900 запросов / месяц</span>
           <h3>Overtime Compensation</h3>
-          <p>Упрощение процесса согласования OVT-компенсации с точки зрения менеджера</p>
-          <ul>
-            <li>Экономия времени PM/DM/AM за счёт упрощения процесса</li>
-            <li>Прозрачные соглашения между проектом и сотрудниками в соответствии с законом</li>
-            <li>Высокий спрос на денежную компенсацию — около 900 запросов в месяц</li>
-          </ul>
+          <p>Согласование OVT-компенсации: от сложной цепочки к простому действию менеджера</p>
+
+          <div class="case-block">
+            <span class="case-label">Задача</span>
+            <p class="case-text">
+              Упростить процесс согласования OVT-компенсации для менеджеров
+            </p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Что сделала</span>
+            <ul>
+              <li>Процесс согласования переведён в единый цифровой формат</li>
+              <li>Оптимизированы лишние шаги — вместо 3–4 действий менеджера осталось одно</li>
+              <li>Выстроила прозрачные соглашения в соответствии с законом</li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Результат</span>
+            <ul>
+              <li>Экономия времени менеджера за счёт упрощения процесса</li>
+              <li>Стабильно высокий спрос — около 900 запросов в месяц</li>
+              <li>Прозрачные соглашения между проектом и сотрудниками</li>
+            </ul>
+          </div>
         </article>
       </div>
 
+      <!-- Employee Journey Project -->
       <div style="margin-top:18px;">
         <article class="card achievement ach-lingonberry reveal">
           <span class="metric metric-lingonberry">Prototype + Guide</span>
           <h3>Employee Journey Project</h3>
-          <p>Управление workflow жизненного цикла сотрудника: улучшение employee experience и снижение негативного опыта.</p>
-          <ul>
-            <li>Проработка этапов проекта: Getting to know EPAM → Hiring → Start in EPAM</li>
-            <li>Survey для сбора pains и gaps от пользователей</li>
-            <li>Единый сервисный подход для поддерживающих департаментов</li>
-          </ul>
+          <p>Жизненный цикл сотрудника: от первого знакомства с EPAM до старта в компании</p>
+
+          <div class="case-block">
+            <span class="case-label">Задача</span>
+            <p class="case-text">
+              Выстроить единый workflow жизненного цикла сотрудника и улучшить employee experience
+            </p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Что сделала</span>
+            <ul>
+              <li>Проработала этапы: Getting to know EPAM → Hiring → Start in EPAM</li>
+              <li>Провела survey для сбора pains и gaps от пользователей</li>
+              <li>Выстроила единый сервисный подход для поддерживающих департаментов</li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">Результат</span>
+            <ul>
+              <li>Prototype Employee life cycle и Employee Guide</li>
+              <li>Снижение негативного опыта на ключевых этапах</li>
+              <li>Единый сервисный подход для всех департаментов</li>
+            </ul>
+          </div>
         </article>
       </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="section-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="section-title">Портфолио · Дашборды</h2>
+      </div>
+
+      <p class="portfolio-note reveal">
+        Прототипы BI-дашбордов на обезличенных данных. Показывают, как я вижу структуру аналитики:
+        от ключевых метрик — к деталям и выводам.
+      </p>
+
+      <!-- Exit Dashboard -->
+      <article class="bi-dash reveal">
+        <header class="bi-topbar">
+          <div class="bi-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="13" width="4" height="7" rx="1"/>
+              <rect x="10" y="9" width="4" height="11" rx="1"/>
+              <rect x="16" y="4" width="4" height="16" rx="1"/>
+            </svg>
+            Exit Process Dashboard
+            <span class="bi-badge">Демо</span>
+          </div>
+          <div class="bi-filters">
+            <span class="bi-filter">Период: 2019–2021</span>
+            <span class="bi-filter">Город: все</span>
+          </div>
+        </header>
+
+        <div class="bi-body">
+          <div class="bi-kpi-row">
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Просрочено</div>
+              <div class="bi-kpi-value">302</div>
+              <div class="bi-kpi-delta down">↓ 80% к 2019</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Снижение</div>
+              <div class="bi-kpi-value">5×</div>
+              <div class="bi-kpi-delta">за 2 года</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Эффективность</div>
+              <div class="bi-kpi-value">+20%</div>
+              <div class="bi-kpi-delta down">после оптимизации</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Стейкхолдеров</div>
+              <div class="bi-kpi-value">5</div>
+              <div class="bi-kpi-delta">HR · IT · Финансы</div>
+            </div>
+          </div>
+
+          <div class="bi-chart-wrap">
+            <div class="bi-chart-head">
+              <div class="bi-chart-title">Просроченные задачи по годам</div>
+              <div class="bi-chart-legend">
+                <span class="bi-legend-target"></span>цель 200
+              </div>
+            </div>
+            <div class="bi-bars">
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">1535</div>
+                <div class="bi-bar" style="--h: 80%"></div>
+                <div class="bi-bar-year">2019</div>
+              </div>
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">339</div>
+                <div class="bi-bar" style="--h: 18%"></div>
+                <div class="bi-bar-year">2020</div>
+              </div>
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">302</div>
+                <div class="bi-bar" style="--h: 16%"></div>
+                <div class="bi-bar-year">2021</div>
+              </div>
+              <div class="bi-target-line"></div>
+              <span class="bi-bar-step">↓ −78% к 2019</span>
+            </div>
+          </div>
+
+          <div class="bi-bottom">
+            <div class="bi-mini">
+              <div class="bi-chart-title">Топ-3 причины просрочек</div>
+              <ul class="bi-mini-list">
+                <li><span>Подпись не получена</span><span>42%</span></li>
+                <li><span>Нет данных от HR</span><span>31%</span></li>
+                <li><span>Возврат техники</span><span>27%</span></li>
+              </ul>
+            </div>
+            <div class="bi-mini">
+              <div class="bi-chart-title">Динамика 2020 → 2021</div>
+              <ul class="bi-mini-list">
+                <li><span>2020</span><span>339</span></li>
+                <li><span>2021</span><span>302</span></li>
+                <li><span>Изменение</span><span>−11%</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bi-footer">
+            <span>Источник: обезличенные данные</span>
+            <span>Обновлено: декабрь 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Overtime Dashboard -->
+      <article class="bi-dash reveal">
+        <header class="bi-topbar">
+          <div class="bi-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            Overtime Compensation Dashboard
+            <span class="bi-badge">Демо</span>
+          </div>
+          <div class="bi-filters">
+            <span class="bi-filter">Период: 2024</span>
+            <span class="bi-filter">Проект: все</span>
+          </div>
+        </header>
+
+        <div class="bi-body">
+          <div class="bi-kpi-row">
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Запросов / мес</div>
+              <div class="bi-kpi-value">~900</div>
+              <div class="bi-kpi-delta">в среднем</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">За год</div>
+              <div class="bi-kpi-value">~10 800</div>
+              <div class="bi-kpi-delta">компенсаций</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Действий менеджера</div>
+              <div class="bi-kpi-value">1</div>
+              <div class="bi-kpi-delta down">вместо 3–4</div>
+            </div>
+            <div class="bi-kpi">
+              <div class="bi-kpi-label">Прозрачность</div>
+              <div class="bi-kpi-value">100%</div>
+              <div class="bi-kpi-delta">по закону</div>
+            </div>
+          </div>
+
+          <div class="bi-chart-wrap">
+            <div class="bi-chart-title">Запросы по кварталам</div>
+            <div class="bi-bars">
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">800</div>
+                <div class="bi-bar" style="--h: 68%"></div>
+                <div class="bi-bar-year">Q1</div>
+              </div>
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">880</div>
+                <div class="bi-bar" style="--h: 75%"></div>
+                <div class="bi-bar-year">Q2</div>
+              </div>
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">920</div>
+                <div class="bi-bar" style="--h: 78%"></div>
+                <div class="bi-bar-year">Q3</div>
+              </div>
+              <div class="bi-bar-col">
+                <div class="bi-bar-value">940</div>
+                <div class="bi-bar" style="--h: 80%"></div>
+                <div class="bi-bar-year">Q4</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bi-bottom">
+            <div class="bi-mini">
+              <div class="bi-chart-title">Тип компенсации</div>
+              <div class="bi-donut-wrap">
+                <div class="bi-donut" aria-hidden="true"></div>
+                <div class="bi-donut-legend">
+                  <div>
+                    <span class="bi-dot bi-dot-money"></span>
+                    <b>85%</b> · <small>деньги</small>
+                  </div>
+                  <div>
+                    <span class="bi-dot bi-dot-time"></span>
+                    <b>15%</b> · <small>отгулы</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bi-mini">
+              <div class="bi-chart-title">Топ-3 проекта по запросам</div>
+              <div class="bi-hbars">
+                <div class="bi-hbar">
+                  <div class="bi-hbar-label">Project A</div>
+                  <div class="bi-hbar-track"><div class="bi-hbar-fill" style="--w: 100%"></div></div>
+                  <div class="bi-hbar-val">240</div>
+                </div>
+                <div class="bi-hbar">
+                  <div class="bi-hbar-label">Project B</div>
+                  <div class="bi-hbar-track"><div class="bi-hbar-fill" style="--w: 75%"></div></div>
+                  <div class="bi-hbar-val">180</div>
+                </div>
+                <div class="bi-hbar">
+                  <div class="bi-hbar-label">Project C</div>
+                  <div class="bi-hbar-track"><div class="bi-hbar-fill" style="--w: 58%"></div></div>
+                  <div class="bi-hbar-val">140</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bi-footer">
+            <span>Источник: обезличенные данные</span>
+            <span>Обновлено: декабрь 2026</span>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience">
       <div class="section-head reveal">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2 class="section-title">Опыт работы</h2>
       </div>
 
@@ -1040,9 +1916,9 @@
             <p class="exp-text">
               Отвечала за аналитическую поддержку внутренних процессов компании: строила
               дашборды в Power BI, готовила HR-отчётность и метрики по запросу бизнеса,
-              проводила опросы и healthchecks с анализом данных до инсайтов. Разрабатывала
-              ТЗ, контролировала исполнение задач и участвовала во внедрении новых
-              процессов — от прототипа до работающей системы.
+              проводила опросы и healthchecks с анализом данных до инсайтов. 
+              Участвовала во внедрении новых
+            процессов — от прототипа до работающей системы.
             </p>
           </div>
         </div>
@@ -1082,7 +1958,7 @@
     <!-- EDUCATION -->
     <section id="education">
       <div class="section-head reveal">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <h2 class="section-title">Образование и курсы</h2>
       </div>
 
@@ -1126,17 +2002,17 @@
       <div class="card">
         <div class="title">Открыта к предложениям и сотрудничеству</div>
         <div class="muted">Связаться удобнее всего в Telegram</div>
-        <a class="btn btn-tg" href="https://t.me/recrsn" target="_blank" rel="noopener">Написать в Telegram · @recrsn</a>
-      </div>
-      <div class="note">
-        Перед публикацией проверьте, что внутренние названия, цифры и ссылки можно раскрывать:
-        презентация помечена как CONFIDENTIAL.
+        <div class="footer-actions">
+          <a class="btn btn-tg" href="https://t.me/recrsn" target="_blank" rel="noopener">Написать</a>
+          <button class="btn btn-outline-dark btn-pdf" onclick="window.print()">Скачать PDF</button>
+        </div>
       </div>
     </section>
 
   </div>
 
   <script>
+    // ===== Плавное появление блоков при скролле =====
     (function () {
       if (!("IntersectionObserver" in window)) return;
       var observer = new IntersectionObserver(function (entries) {
@@ -1153,6 +2029,7 @@
       });
     })();
 
+    // ===== Показ верхней навигации после скролла =====
     (function () {
       var nav = document.getElementById("topnav");
       if (!nav) return;
@@ -1161,6 +2038,58 @@
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
+    })();
+
+    // ===== Анимированные счётчики =====
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function animateCounter(el) {
+        if (el.dataset.animated) return;
+        el.dataset.animated = "1";
+
+        var target = parseInt(el.dataset.count, 10) || 0;
+        var suffix = el.dataset.suffix || "";
+
+        if (reduced) {
+          el.textContent = target + suffix;
+          return;
+        }
+
+        var duration = 1400;
+        var start = performance.now();
+
+        function tick(now) {
+          var t = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if ("IntersectionObserver" in window) {
+        var counterObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          counterObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll("[data-count]").forEach(animateCounter);
+      }
+
+      window.addEventListener("beforeprint", function () {
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          el.textContent = el.dataset.count + (el.dataset.suffix || "");
+        });
+      });
     })();
   </script>
 </body>
